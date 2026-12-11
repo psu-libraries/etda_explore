@@ -10,7 +10,7 @@ The application is used by each of several different "partners". Currently these
 |----------|------|
 | `ruby`    |  3.4.11 |
 | `rails`   |  8.1.4 |
-| `solr`   |  8.11.2 |
+| `solr`   |  9.11.0 |
 | `mariadb` | 11 |
 
 ### Configuration
@@ -63,16 +63,16 @@ These steps will help you reindex the solr collections in ETDA Explore. Please n
 
     bundle exec rake solr:reset
 
-2. Initialize the solr collections (in explore pod):    
+2. Initialize the solr collections (in explore pod):
 
     bundle exec rake solr:init
 
-3. Reindex all the collections (in workflow pod): 
+3. Reindex all the collections (in workflow pod):
 
     bundle exec rake workflow:solr:index_all
 
-The steps above should help you reindex solr. If you encounter errors, you might have to run the steps in a different order or check the 
-`etda*-solrcloud-*` pod under the /var/solr/data directory 
+The steps above should help you reindex solr. If you encounter errors, you might have to run the steps in a different order or check the
+`etda*-solrcloud-*` pod under the /var/solr/data directory
 
 
 ### Testing
@@ -101,3 +101,7 @@ To deploy a preview, prepend your branch name with `preview/` like so: `preview/
 Any PRs merged to main will automatically be deployed to QA.
 
 To initiate a production deploy, create a new release.  Then, merge the automatically created PR in the config repo: https://github.com/psu-libraries/etda-config
+
+### Solr Configuration
+
+This project uses Solr 9. The analysis-extras module (ICU, Morfologik, etc.) is loaded directly by Solr via the `SOLR_MODULES` environment variable, rather than vendoring the jars manually as in Solr 8.
