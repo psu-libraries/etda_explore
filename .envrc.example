@@ -19,9 +19,9 @@ export MYSQL_DATABASE=explore
 export MYSQL_HOST=mysql
 export MYSQL_LOCAL_PORT=3306
 
-# Solr Parameters 
-export SOLR_USERNAME=etda
-export SOLR_PASSWORD=etda
+# Solr Parameters
+export SOLR_USERNAME=etda-user
+export SOLR_PASSWORD=etda-pswrd
 export SOLR_HOST=127.0.0.1
 export SOLR_CONFIG_DIR=solr/conf
 export SOLR_COLLECTION=blacklight-core
